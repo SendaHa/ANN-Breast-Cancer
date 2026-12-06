@@ -68,28 +68,17 @@ git fetch origin
 git checkout feature/<your-branch> || git checkout -b feature/<your-branch> origin/main
 ```
 
-### Step 3: Import the Assigned Notebook into Kaggle
-- Upload `notebooks/members/<your_notebook>.ipynb` into a new Kaggle Notebook (or edit the cloned notebook inside `/kaggle/working/ANN-Breast-Cancer/notebooks/members/`).
-- Enable **Internet: On** under Kaggle Notebook Settings (if cloning or pushing to GitHub).
+### Step 3: Import the Setup Notebook into Kaggle
+- Import `notebooks/00_setup_kaggle.ipynb` (or your assigned `notebooks/members/<your_notebook>.ipynb`) into Kaggle.
+- Enable **Internet: On** under Kaggle Notebook Settings (required to clone and push to GitHub).
 
-### Step 4: Configure Git Credentials Securely Using Kaggle Secrets
-In Kaggle: **Add-ons → Secrets → Add Secret**:
-- `GITHUB_TOKEN`: A scoped Personal Access Token (`repo` scope only)
-- `GIT_USER_NAME`: Your GitHub username
-- `GIT_USER_EMAIL`: Your ESPRIT/GitHub email
-
-Load them in Python **without printing them**:
-```python
-from kaggle_secrets import UserSecretsClient
-import subprocess
-
-secrets = UserSecretsClient()
-git_user = secrets.get_secret("GIT_USER_NAME")
-git_email = secrets.get_secret("GIT_USER_EMAIL")
-subprocess.run(["git", "config", "user.name", git_user], check=True)
-subprocess.run(["git", "config", "user.email", git_email], check=True)
-```
-Pass `GITHUB_TOKEN` only at push time in memory (never write it to `.git/config`, `.ipynb`, `.py`, or `.yaml` files).
+### Step 4: Configure Git Credentials Securely Using Kaggle Secrets (`GITHUB_TOKEN`)
+1. Create your own **GitHub Personal Access Token (classic)** with the **`repo`** scope under *GitHub → Settings → Developer settings → Personal access tokens → Tokens (classic)*.
+2. In Kaggle: **Add-ons → Secrets → Add Secret**:
+   - **Label:** `GITHUB_TOKEN`
+   - **Value:** your classic PAT
+   - Enable the toggle granting this notebook access to `GITHUB_TOKEN`.
+3. In Section 2 & 3 of `notebooks/00_setup_kaggle.ipynb`, fill in your own `SELECTED_MEMBER`, `GITHUB_USERNAME`, and `GIT_EMAIL`. The notebook uses a temporary `GIT_ASKPASS` helper in memory and **never writes tokens into `.git/config`, remote URLs, notebooks, or logs**.
 
 ### Step 5: Run All Notebook Cells
 Run the entire notebook (`Run All`) with `QUICK_RUN = False` for final research results, verifying zero errors and complete metric tables.
