@@ -1,0 +1,15 @@
+member: "Sara Essid Tayari"
+slug: "sara"
+team: "ANN"
+random_seed: 42
+inner_cv_splits: 3
+taguchi_factor_levels:
+  hidden_units: [15, 32, 64]
+  learning_rate: [0.0005, 0.001, 0.005]
+  weight_decay: [0.0, 0.0001, 0.001]
+  activation: ["sigmoid", "relu", "tanh"]
+v2_grid_search:
+  param_grid:
+    model__hidden_layer_sizes: [[15], [32], [64]]
+    model__learning_rate: [0.0005, 0.001, 0.005]
+    model__activation: ["relu", "tanh"]

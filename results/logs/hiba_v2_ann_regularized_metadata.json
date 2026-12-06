@@ -1,0 +1,70 @@
+{
+  "experiment_id": "hiba_v2_ann_regularized",
+  "member": "Hiba Chebbi",
+  "version": "V2",
+  "model_name": "1-Layer ANN + Dropout & Weight Decay",
+  "timestamp_utc": "2026-12-06T14:49:42.155077+00:00",
+  "random_seed": 42,
+  "n_folds": 5,
+  "config": {
+    "hidden_units": 64,
+    "activation": "relu",
+    "dropout_rate": 0.25,
+    "weight_decay": 0.001,
+    "learning_rate": 0.001,
+    "max_epochs": 50,
+    "batch_size": 32,
+    "early_stopping": true
+  },
+  "per_fold_details": [
+    {
+      "fold": 0
+    },
+    {
+      "fold": 1
+    },
+    {
+      "fold": 2
+    },
+    {
+      "fold": 3
+    },
+    {
+      "fold": 4
+    }
+  ],
+  "summary_metrics": {
+    "accuracy": {
+      "mean": 0.9719142990218911,
+      "std": 0.012982103923800066
+    },
+    "precision": {
+      "mean": 0.9733333333333334,
+      "std": 0.036514837167011066
+    },
+    "recall": {
+      "mean": 0.953045404208195,
+      "std": 0.04665543606892095
+    },
+    "specificity": {
+      "mean": 0.9832159624413146,
+      "std": 0.022983426500762974
+    },
+    "f1": {
+      "mean": 0.961849814210983,
+      "std": 0.01806439027699522
+    },
+    "roc_auc": {
+      "mean": 0.9945219334958935,
+      "std": 0.007435954604399336
+    },
+    "pr_auc": {
+      "mean": 0.9940565117133688,
+      "std": 0.006964142355570267
+    },
+    "mcc": {
+      "mean": 0.9412583234225851,
+      "std": 0.02691873688173553
+    }
+  }
+}

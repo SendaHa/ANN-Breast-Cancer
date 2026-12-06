@@ -1,0 +1,26 @@
+member: "Senda Hajri"
+slug: "senda"
+team: "ANN"
+random_seed: 42
+v0_two_layer:
+  hidden_layer_sizes: [64, 32]
+  activation: "relu"
+  learning_rate: 0.001
+  max_epochs: 150
+  batch_size: 32
+v1_three_layer:
+  hidden_layer_sizes: [128, 64, 32]
+  activation: "relu"
+  learning_rate: 0.001
+  max_epochs: 160
+  batch_size: 32
+v2_deep_bn_dropout:
+  hidden_layer_sizes: [128, 64, 32]
+  activation: "relu"
+  dropout_rate: 0.30
+  use_batch_norm: true
+  weight_decay: 0.0001
+  learning_rate: 0.001
+  max_epochs: 180
+  batch_size: 32
+  early_stopping: true

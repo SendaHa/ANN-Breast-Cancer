@@ -1,0 +1,27 @@
+member: "Maram Abedlaadhim"
+slug: "maram"
+team: "ANN"
+random_seed: 42
+v0_cost_sensitive:
+  hidden_layer_sizes: [64, 32]
+  activation: "relu"
+  fn_cost: 3.0
+  fp_cost: 1.0
+  learning_rate: 0.001
+  max_epochs: 150
+  batch_size: 32
+v1_focal_loss:
+  hidden_layer_sizes: [64, 32]
+  activation: "relu"
+  focal_alpha: 0.75
+  focal_gamma: 2.0
+  learning_rate: 0.001
+  max_epochs: 150
+  batch_size: 32
+v2_class_weights:
+  hidden_layer_sizes: [64, 32]
+  activation: "relu"
+  auto_pos_weight: true
+  learning_rate: 0.001
+  max_epochs: 150
+  batch_size: 32

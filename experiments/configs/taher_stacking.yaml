@@ -1,0 +1,12 @@
+member: "Taher Menchawi"
+slug: "taher"
+team: "Ensemble"
+random_seed: 42
+stacking_cv: 3
+v0_voting:
+  weights: [1.0, 1.0, 1.0]
+v1_stacking_lr:
+  cv: 3
+v2_stacking_ann:
+  cv: 3
+  meta_hidden_units: [16, 8]

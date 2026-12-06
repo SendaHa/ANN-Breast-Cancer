@@ -1,0 +1,24 @@
+member: "Hiba Chebbi"
+slug: "hiba"
+team: "ANN"
+random_seed: 42
+v0_paper_ann:
+  hidden_units: 15
+  activation: "sigmoid"
+  learning_rate: 0.005
+  max_epochs: 150
+  batch_size: 32
+  paper_notes: "Rahman et al. (2021) selected 15 hidden neurons with sigmoid activation via Taguchi design in MATLAB. Our PyTorch reproduction uses Adam over 5-fold Stratified CV with StandardScaler inside folds."
+v1_optuna:
+  n_trials: 15
+  inner_cv_splits: 3
+  scoring: "roc_auc"
+v2_regularized:
+  hidden_units: 64
+  activation: "relu"
+  dropout_rate: 0.25
+  weight_decay: 0.001
+  learning_rate: 0.001
+  max_epochs: 180
+  batch_size: 32
+  early_stopping: true

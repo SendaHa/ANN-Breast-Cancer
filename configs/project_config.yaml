@@ -1,0 +1,145 @@
+project:
+  name: "WDBC – ANN & Ensemble Learning: Classification, Optimization and Explainability"
+  short_name: "ANN-Breast-Cancer-Research"
+  institution: "ESPRIT – Tunisia"
+  topic: "Project 1 – Artificial Neural Networks (ANN) & Advanced Classification"
+  reference_paper:
+    authors: "Rahman, M. A., Muniyandi, R. C., Albashish, D., Rahman, M. M., Usman, O. L."
+    year: 2021
+    title: "Artificial Neural Network with Taguchi Method for Robust Classification Model to Improve Classification Accuracy of Breast Cancer"
+    journal: "PeerJ Computer Science 7:e344"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7924699/"
+    doi: "10.7717/peerj-cs.344"
+
+dataset:
+  name: "Wisconsin Diagnostic Breast Cancer (WDBC)"
+  source_url: "https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic"
+  raw_file: "data/raw/wdbc.data"
+  names_file: "data/raw/wdbc.names"
+  processed_dir: "data/processed"
+  n_samples: 569
+  n_features: 30
+  positive_label: 1
+  positive_class_name: "malignant"
+  negative_label: 0
+  negative_class_name: "benign"
+  expected_counts:
+    benign: 357
+    malignant: 212
+
+reproducibility:
+  random_seed: 42
+  outer_cv_splits: 5
+  inner_cv_splits: 3
+  shuffle: true
+
+paths:
+  folds_file: "results/folds.json"
+  improvement_log: "results/improvement_log.csv"
+  results_dir: "results"
+  figures_dir: "results/figures"
+  tables_dir: "results/tables"
+  logs_dir: "results/logs"
+  reports_dir: "reports"
+  reports_figures_dir: "reports/figures"
+  experiments_configs_dir: "experiments/configs"
+
+evaluation:
+  positive_label: 1
+  metrics:
+    - "accuracy"
+    - "precision"
+    - "recall"
+    - "specificity"
+    - "f1"
+    - "roc_auc"
+    - "pr_auc"
+    - "mcc"
+
+ann_defaults:
+  framework: "pytorch"
+  max_epochs: 150
+  batch_size: 32
+  learning_rate: 0.001
+  weight_decay: 0.0
+  patience: 20
+  val_fraction: 0.15
+  device: "cpu"
+
+team:
+  - member: "Hiba Chebbi"
+    slug: "hiba"
+    team: "ANN"
+    branch: "feature/hiba-ann"
+    experiment_script: "experiments/hiba_ann_baseline.py"
+    notebook: "notebooks/members/hiba_ann_baseline.ipynb"
+    models:
+      V0: "Paper ANN Reproduction (1-layer, 15 hidden units, Sigmoid)"
+      V1: "1-Layer ANN + Optuna Tuning"
+      V2: "1-Layer ANN + Dropout & Weight Decay"
+
+  - member: "Senda Hajri"
+    slug: "senda"
+    team: "ANN"
+    branch: "feature/senda-ann"
+    experiment_script: "experiments/senda_deep_ann.py"
+    notebook: "notebooks/members/senda_deep_ann.ipynb"
+    models:
+      V0: "2-Layer ANN"
+      V1: "3-Layer ANN"
+      V2: "Deep ANN + Dropout + Batch Normalization"
+
+  - member: "Maram Abedlaadhim"
+    slug: "maram"
+    team: "ANN"
+    branch: "feature/maram-ann"
+    experiment_script: "experiments/maram_cost_sensitive.py"
+    notebook: "notebooks/members/maram_cost_sensitive.ipynb"
+    models:
+      V0: "Cost-Sensitive ANN"
+      V1: "ANN + Focal Loss"
+      V2: "ANN + Class Weights"
+
+  - member: "Sara Essid Tayari"
+    slug: "sara"
+    team: "ANN"
+    branch: "feature/sara-taguchi"
+    experiment_script: "experiments/sara_taguchi.py"
+    notebook: "notebooks/members/sara_taguchi.ipynb"
+    models:
+      V0: "Taguchi ANN (L9 Mean Accuracy)"
+      V1: "S/N-Ratio Taguchi ANN (Original Contribution)"
+      V2: "ANN + Grid Search"
+
+  - member: "Ala Bouhlila"
+    slug: "ala"
+    team: "Ensemble"
+    branch: "feature/ala-ensemble"
+    experiment_script: "experiments/ala_bagging.py"
+    notebook: "notebooks/members/ala_bagging.ipynb"
+    models:
+      V0: "Bagging Classifier"
+      V1: "Random Forest Classifier"
+      V2: "Extra Trees Classifier"
+
+  - member: "Adem Ben Amara"
+    slug: "adem"
+    team: "Ensemble"
+    branch: "feature/adem-ensemble"
+    experiment_script: "experiments/adem_boosting.py"
+    notebook: "notebooks/members/adem_boosting.ipynb"
+    models:
+      V0: "AdaBoost Classifier"
+      V1: "Gradient Boosting Classifier"
+      V2: "XGBoost Classifier"
+
+  - member: "Taher Menchawi"
+    slug: "taher"
+    team: "Ensemble"
+    branch: "feature/taher-ensemble"
+    experiment_script: "experiments/taher_stacking.py"
+    notebook: "notebooks/members/taher_stacking.ipynb"
+    models:
+      V0: "Soft Voting Ensemble"
+      V1: "Stacking with Logistic Regression Meta-Learner"
+      V2: "Stacking with ANN Meta-Learner"

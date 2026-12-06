@@ -1,0 +1,20 @@
+member: "Adem Ben Amara"
+slug: "adem"
+team: "Ensemble"
+random_seed: 42
+v0_adaboost:
+  n_estimators: 150
+  learning_rate: 0.5
+  max_depth: 1
+v1_gradient_boosting:
+  n_estimators: 150
+  learning_rate: 0.08
+  max_depth: 3
+  subsample: 0.85
+v2_xgboost:
+  n_estimators: 200
+  learning_rate: 0.05
+  max_depth: 4
+  subsample: 0.85
+  colsample_bytree: 0.85
+  reg_lambda: 1.0
