@@ -1,6 +1,6 @@
 # Contributing & Kaggle-to-GitHub Workflow
 
-This guide defines the mandatory Git branching, Kaggle Notebook execution, experiment naming, and Pull Request rules for all 7 members of `ANN-Breast-Cancer-Research`.
+This guide defines the mandatory Git branching, Kaggle Notebook execution, experiment naming, and Pull Request rules for all 7 members of `ANN-Breast-Cancer`.
 
 ---
 
@@ -58,8 +58,8 @@ Every notebook in `notebooks/members/` must:
 ### Step 1: Clone the Repository
 Inside a Kaggle Notebook (with Internet enabled in Settings) or local terminal:
 ```bash
-git clone https://github.com/<ORG_OR_USER>/ANN-Breast-Cancer-Research.git
-cd ANN-Breast-Cancer-Research
+git clone https://github.com/SendaHa/ANN-Breast-Cancer.git
+cd ANN-Breast-Cancer
 ```
 
 ### Step 2: Create or Checkout Your Member Branch
@@ -69,7 +69,7 @@ git checkout feature/<your-branch> || git checkout -b feature/<your-branch> orig
 ```
 
 ### Step 3: Import the Assigned Notebook into Kaggle
-- Upload `notebooks/members/<your_notebook>.ipynb` into a new Kaggle Notebook (or edit the cloned notebook inside `/kaggle/working/ANN-Breast-Cancer-Research/notebooks/members/`).
+- Upload `notebooks/members/<your_notebook>.ipynb` into a new Kaggle Notebook (or edit the cloned notebook inside `/kaggle/working/ANN-Breast-Cancer/notebooks/members/`).
 - Enable **Internet: On** under Kaggle Notebook Settings (if cloning or pushing to GitHub).
 
 ### Step 4: Configure Git Credentials Securely Using Kaggle Secrets

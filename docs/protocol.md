@@ -1,6 +1,6 @@
 # Experimental Protocol & Anti-Leakage Specification
 
-This document defines the scientific and statistical rules governing all experiments in **ANN-Breast-Cancer-Research**.
+This document defines the scientific and statistical rules governing all experiments in **ANN-Breast-Cancer**.
 
 ---
 

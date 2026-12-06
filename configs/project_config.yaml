@@ -1,6 +1,7 @@
 project:
   name: "WDBC – ANN & Ensemble Learning: Classification, Optimization and Explainability"
-  short_name: "ANN-Breast-Cancer-Research"
+  short_name: "ANN-Breast-Cancer"
+  repository_url: "https://github.com/SendaHa/ANN-Breast-Cancer"
   institution: "ESPRIT – Tunisia"
   topic: "Project 1 – Artificial Neural Networks (ANN) & Advanced Classification"
   reference_paper:

@@ -1,1 +1,1 @@
-"""Automated test suite for ANN-Breast-Cancer-Research."""
+"""Automated test suite for ANN-Breast-Cancer."""

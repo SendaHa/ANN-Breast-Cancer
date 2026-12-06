@@ -38,7 +38,7 @@ def get_project_root(start_path: Optional[Path | str] = None) -> Path:
         if (candidate / "configs" / "project_config.yaml").is_file():
             return candidate
 
-    kaggle_repo = Path("/kaggle/working/ANN-Breast-Cancer-Research")
+    kaggle_repo = Path("/kaggle/working/ANN-Breast-Cancer")
     if (kaggle_repo / "configs" / "project_config.yaml").is_file():
         return kaggle_repo
 

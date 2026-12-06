@@ -2,7 +2,7 @@
 
 **Institution:** ESPRIT – Tunisia  
 **Track:** Project 1 – Artificial Neural Networks (ANN) & Advanced Classification  
-**Repository:** `ANN-Breast-Cancer-Research`
+**Repository:** `ANN-Breast-Cancer` ([GitHub](https://github.com/SendaHa/ANN-Breast-Cancer))
 
 ---
 
@@ -49,7 +49,7 @@ This academic research repository reproduces, benchmarks, and extends breast can
 ## 5. Repository Structure
 
 ```text
-ANN-Breast-Cancer-Research/
+ANN-Breast-Cancer/
 ├── README.md
 ├── requirements.txt
 ├── requirements-notebook.txt
@@ -146,8 +146,8 @@ ANN-Breast-Cancer-Research/
 
 ```bash
 # 1. Clone the repository
-git clone <YOUR_GITHUB_REPO_URL>
-cd ANN-Breast-Cancer-Research
+git clone https://github.com/SendaHa/ANN-Breast-Cancer.git
+cd ANN-Breast-Cancer
 
 # 2. Create and activate a virtual environment
 python -m venv .venv
