@@ -1,0 +1,75 @@
+{
+  "experiment_id": "senda_v2_deep_ann_dropout_bn",
+  "member": "Senda Hajri",
+  "version": "V2",
+  "model_name": "Deep ANN + Dropout + BatchNorm",
+  "timestamp_utc": "2026-12-07T22:35:04.554690+00:00",
+  "random_seed": 42,
+  "n_folds": 5,
+  "config": {
+    "hidden_layer_sizes": [
+      128,
+      64,
+      32
+    ],
+    "activation": "relu",
+    "dropout_rate": 0.3,
+    "use_batch_norm": true,
+    "weight_decay": 0.0001,
+    "learning_rate": 0.001,
+    "max_epochs": 180,
+    "batch_size": 32,
+    "early_stopping": true
+  },
+  "per_fold_details": [
+    {
+      "fold": 0
+    },
+    {
+      "fold": 1
+    },
+    {
+      "fold": 2
+    },
+    {
+      "fold": 3
+    },
+    {
+      "fold": 4
+    }
+  ],
+  "summary_metrics": {
+    "accuracy": {
+      "mean": 0.9736686849868033,
+      "std": 0.020555471319215438
+    },
+    "precision": {
+      "mean": 0.9676532769556025,
+      "std": 0.038822423445710054
+    },
+    "recall": {
+      "mean": 0.9623477297895903,
+      "std": 0.031578457082190176
+    },
+    "specificity": {
+      "mean": 0.9805164319248826,
+      "std": 0.023229027666330827
+    },
+    "f1": {
+      "mean": 0.964588531966443,
+      "std": 0.027592579775764528
+    },
+    "roc_auc": {
+      "mean": 0.9955682198271456,
+      "std": 0.0073598477533366865
+    },
+    "pr_auc": {
+      "mean": 0.9946350243305796,
+      "std": 0.008124057772036048
+    },
+    "mcc": {
+      "mean": 0.9441467751305097,
+      "std": 0.044011639644539656
+    }
+  }
+}

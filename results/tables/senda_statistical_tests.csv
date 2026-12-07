@@ -1,0 +1,9 @@
+baseline,challenger,metric,wilcoxon_p,wilcoxon_sig,mcnemar_p,mcnemar_sig
+senda_v0_ann_2layer,senda_v1_ann_3layer,accuracy,0.5,False,1.0,False
+senda_v0_ann_2layer,senda_v1_ann_3layer,f1,0.5,False,1.0,False
+senda_v0_ann_2layer,senda_v1_ann_3layer,roc_auc,0.4375,False,1.0,False
+senda_v0_ann_2layer,senda_v1_ann_3layer,mcc,0.5,False,1.0,False
+senda_v0_ann_2layer,senda_v2_deep_ann_dropout_bn,accuracy,1.0,False,1.0,False
+senda_v0_ann_2layer,senda_v2_deep_ann_dropout_bn,f1,1.0,False,1.0,False
+senda_v0_ann_2layer,senda_v2_deep_ann_dropout_bn,roc_auc,1.0,False,1.0,False
+senda_v0_ann_2layer,senda_v2_deep_ann_dropout_bn,mcc,1.0,False,1.0,False
