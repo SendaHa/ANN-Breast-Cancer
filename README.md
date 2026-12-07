@@ -223,6 +223,22 @@ print(result["summary"])
 | 6 | **Adem Ben Amara** | Ensemble | `feature/adem-ensemble` | `notebooks/members/adem_boosting.ipynb` | AdaBoost; Gradient Boosting; XGBoost |
 | 7 | **Taher Menchawi** | Ensemble | `feature/taher-ensemble` | `notebooks/members/taher_stacking.ipynb` | Voting; Stacking (Logistic Regression meta); Stacking (ANN meta) |
 
+## 10.1 Notebook-local GitHub workflow
+
+Each member notebook contains a visible **GitHub Integration** section configured for that member's exact branch. The workflow supports:
+
+- Kaggle Secrets with `GITHUB_TOKEN`
+- Google Colab user data with `GITHUB_TOKEN`
+- a hidden local `getpass` fallback
+- safe repository cloning and existing-repository reuse
+- automatic assigned-branch fetch and checkout
+- member-specific staging allowlists
+- explicit `COMMIT_AND_PUSH = True` activation
+- branch verification immediately before push
+- PR instructions without automatic merge
+
+The notebooks never hardcode or print tokens. Commit/push remains disabled until the member deliberately enables `COMMIT_AND_PUSH` in their own notebook.
+
 ## 11. Team Collaboration Workflow (Kaggle + GitHub)
 
 Cette section décrit le workflow complet et sécurisé pour permettre aux **7 membres de l'équipe** de collaborer sur Kaggle Notebooks et GitHub sans conflit ni fuite de secrets.
