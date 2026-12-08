@@ -35,7 +35,7 @@ def run_experiments(
     print(f"Training device: {device}")
 
     if device == "cuda":
-        print(f"GPU: {torch.cuda.get_device_name(0)}")
+           print(f"GPU: {torch.cuda.get_device_name(0)}")
 
     root = get_project_root()
     dirs = ensure_project_dirs(root)
