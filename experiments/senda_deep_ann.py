@@ -31,14 +31,19 @@ def run_experiments(
     cfg = load_experiment_config("senda_deep_ann.yaml")
     seed = int(cfg["random_seed"])
     set_global_seed(seed)
-    device = "cuda" if torch.cuda.is_available() else "cpu"
+        device = "cuda" if torch.cuda.is_available() else "cpu"
 
-print(f"Training device: {device}")
+    print(f"Training device: {device}")
 
-if device == "cuda":
-    print(f"GPU: {torch.cuda.get_device_name(0)}")
+    if device == "cuda":
+        print(f"GPU: {torch.cuda.get_device_name(0)}")
 
     root = get_project_root()
+    dirs = ensure_project_dirs(root)
+    base_out = Path(output_dir) if output_dir else dirs["results"]
+    log_csv = base_out / "improvement_log.csv"
+
+    X, y = load_wdbc()
     dirs = ensure_project_dirs(root)
     base_out = Path(output_dir) if output_dir else dirs["results"]
     log_csv = base_out / "improvement_log.csv"
