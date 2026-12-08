@@ -32,7 +32,6 @@ def run_experiments(
     seed = int(cfg["random_seed"])
     set_global_seed(seed)
         device = "cuda" if torch.cuda.is_available() else "cpu"
-
     print(f"Training device: {device}")
 
     if device == "cuda":
@@ -43,7 +42,7 @@ def run_experiments(
     base_out = Path(output_dir) if output_dir else dirs["results"]
     log_csv = base_out / "improvement_log.csv"
 
-    X, y = load_wdbc()
+    X, y = load_wdbc()    X, y = load_wdbc()
     dirs = ensure_project_dirs(root)
     base_out = Path(output_dir) if output_dir else dirs["results"]
     log_csv = base_out / "improvement_log.csv"
