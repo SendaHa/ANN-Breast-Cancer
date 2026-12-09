@@ -3,7 +3,7 @@
   "member": "Senda Hajri",
   "version": "V2",
   "model_name": "Deep ANN + Dropout + BatchNorm",
-  "timestamp_utc": "2026-12-09T10:12:04.062692+00:00",
+  "timestamp_utc": "2026-12-09T13:19:52.287716+00:00",
   "random_seed": 42,
   "n_folds": 5,
   "config": {
