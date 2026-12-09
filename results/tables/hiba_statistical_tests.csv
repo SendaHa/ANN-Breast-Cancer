@@ -1,9 +1,0 @@
-baseline,challenger,metric,wilcoxon_p,wilcoxon_sig,mcnemar_p,mcnemar_sig
-hiba_v0_paper_ann,hiba_v1_ann_optuna,accuracy,1.0,False,0.11846923828124999,False
-hiba_v0_paper_ann,hiba_v1_ann_optuna,f1,0.5,False,0.11846923828124999,False
-hiba_v0_paper_ann,hiba_v1_ann_optuna,roc_auc,0.875,False,0.11846923828124999,False
-hiba_v0_paper_ann,hiba_v1_ann_optuna,mcc,0.5,False,0.11846923828124999,False
-hiba_v0_paper_ann,hiba_v2_ann_regularized,accuracy,0.875,False,1.0,False
-hiba_v0_paper_ann,hiba_v2_ann_regularized,f1,0.875,False,1.0,False
-hiba_v0_paper_ann,hiba_v2_ann_regularized,roc_auc,1.0,False,1.0,False
-hiba_v0_paper_ann,hiba_v2_ann_regularized,mcc,0.875,False,1.0,False
