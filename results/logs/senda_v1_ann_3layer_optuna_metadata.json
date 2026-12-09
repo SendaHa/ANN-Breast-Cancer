@@ -1,0 +1,178 @@
+{
+  "experiment_id": "senda_v1_ann_3layer_optuna",
+  "member": "Senda Hajri",
+  "version": "V1",
+  "model_name": "3-Layer ANN + Optuna",
+  "timestamp_utc": "2026-12-09T17:33:06.909913+00:00",
+  "random_seed": 42,
+  "n_folds": 5,
+  "config": {
+    "base_config": {
+      "hidden_layer_sizes": [
+        128,
+        64,
+        32
+      ],
+      "early_stopping": false,
+      "use_batch_norm": false
+    },
+    "tuning": {
+      "method": "Optuna TPE",
+      "n_trials_per_outer_fold": 20,
+      "inner_cv_splits": 3,
+      "scoring": "roc_auc",
+      "nested_cv": true
+    }
+  },
+  "per_fold_details": [
+    {
+      "fold": 0,
+      "tuning_method": "Optuna TPE with inner StratifiedKFold",
+      "inner_cv_splits": 3,
+      "n_trials": 20,
+      "scoring": "roc_auc",
+      "best_inner_cv_score": 0.9924472983445457,
+      "best_params": {
+        "activation": "relu",
+        "learning_rate": 0.00012551115172973836,
+        "batch_size": 16,
+        "max_epochs": 100,
+        "weight_decay": 0.007072114131472241,
+        "hidden_layer_sizes": [
+          96,
+          128,
+          80
+        ],
+        "dropout_rate": 0.0,
+        "use_batch_norm": false,
+        "early_stopping": false
+      }
+    },
+    {
+      "fold": 1,
+      "tuning_method": "Optuna TPE with inner StratifiedKFold",
+      "inner_cv_splits": 3,
+      "n_trials": 20,
+      "scoring": "roc_auc",
+      "best_inner_cv_score": 0.996097150771666,
+      "best_params": {
+        "activation": "tanh",
+        "learning_rate": 0.00020207909408657973,
+        "batch_size": 64,
+        "max_epochs": 100,
+        "weight_decay": 0.0016197251247068818,
+        "hidden_layer_sizes": [
+          96,
+          64,
+          16
+        ],
+        "dropout_rate": 0.0,
+        "use_batch_norm": false,
+        "early_stopping": false
+      }
+    },
+    {
+      "fold": 2,
+      "tuning_method": "Optuna TPE with inner StratifiedKFold",
+      "inner_cv_splits": 3,
+      "n_trials": 20,
+      "scoring": "roc_auc",
+      "best_inner_cv_score": 0.9983280569845666,
+      "best_params": {
+        "activation": "tanh",
+        "learning_rate": 0.00012284385545738253,
+        "batch_size": 64,
+        "max_epochs": 175,
+        "weight_decay": 0.0030970947580334467,
+        "hidden_layer_sizes": [
+          96,
+          96,
+          64
+        ],
+        "dropout_rate": 0.0,
+        "use_batch_norm": false,
+        "early_stopping": false
+      }
+    },
+    {
+      "fold": 3,
+      "tuning_method": "Optuna TPE with inner StratifiedKFold",
+      "inner_cv_splits": 3,
+      "n_trials": 20,
+      "scoring": "roc_auc",
+      "best_inner_cv_score": 0.9945082003253748,
+      "best_params": {
+        "activation": "tanh",
+        "learning_rate": 0.00013685792770391845,
+        "batch_size": 64,
+        "max_epochs": 125,
+        "weight_decay": 3.319739969161791e-05,
+        "hidden_layer_sizes": [
+          64,
+          64,
+          32
+        ],
+        "dropout_rate": 0.0,
+        "use_batch_norm": false,
+        "early_stopping": false
+      }
+    },
+    {
+      "fold": 4,
+      "tuning_method": "Optuna TPE with inner StratifiedKFold",
+      "inner_cv_splits": 3,
+      "n_trials": 20,
+      "scoring": "roc_auc",
+      "best_inner_cv_score": 0.9953207442949479,
+      "best_params": {
+        "activation": "leaky_relu",
+        "learning_rate": 0.00011825706904351975,
+        "batch_size": 32,
+        "max_epochs": 150,
+        "weight_decay": 2.657906957390638e-07,
+        "hidden_layer_sizes": [
+          160,
+          96,
+          32
+        ],
+        "dropout_rate": 0.0,
+        "use_batch_norm": false,
+        "early_stopping": false
+      }
+    }
+  ],
+  "summary_metrics": {
+    "accuracy": {
+      "mean": 0.9718987734823784,
+      "std": 0.015665800212548542
+    },
+    "precision": {
+      "mean": 0.972020202020202,
+      "std": 0.025627518751837403
+    },
+    "recall": {
+      "mean": 0.9528239202657807,
+      "std": 0.04707250287457315
+    },
+    "specificity": {
+      "mean": 0.9832550860719875,
+      "std": 0.015286779572179578
+    },
+    "f1": {
+      "mean": 0.961535089980921,
+      "std": 0.022293447810210698
+    },
+    "roc_auc": {
+      "mean": 0.9948403816525337,
+      "std": 0.009545385259952376
+    },
+    "pr_auc": {
+      "mean": 0.993641174171256,
+      "std": 0.01123167967024862
+    },
+    "mcc": {
+      "mean": 0.940492900188511,
+      "std": 0.0341235699321745
+    }
+  }
+}
