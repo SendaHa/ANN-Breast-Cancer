@@ -1,0 +1,11 @@
+feature,importance_mean,importance_std
+radius_se,0.007108,0.003933
+concave_points_mean,0.004979,0.002767
+concave_points_se,0.003505,0.001154
+texture_worst,0.003308,0.002413
+concavity_mean,0.003177,0.001592
+area_se,0.002981,0.001761
+radius_worst,0.002882,0.002196
+perimeter_se,0.002719,0.00187
+concave_points_worst,0.002195,0.002621
+area_worst,0.0019,0.001576
