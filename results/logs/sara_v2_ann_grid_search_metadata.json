@@ -1,0 +1,105 @@
+{
+  "experiment_id": "sara_v2_ann_grid_search",
+  "member": "Sara Essid Tayari",
+  "version": "V2",
+  "model_name": "ANN + Grid Search (Inner CV)",
+  "timestamp_utc": "2026-12-23T21:21:15.101884+00:00",
+  "random_seed": 42,
+  "n_folds": 5,
+  "config": {
+    "param_grid": "{'model__hidden_layer_sizes': [(15,), (32,), (64,)], 'model__learning_rate': [0.0005, 0.001, 0.005], 'model__activation': ['relu', 'tanh']}",
+    "inner_cv_splits": 3,
+    "epochs": 120
+  },
+  "per_fold_details": [
+    {
+      "fold": 0,
+      "grid_best_params": {
+        "model__activation": "tanh",
+        "model__hidden_layer_sizes": [
+          15
+        ],
+        "model__learning_rate": 0.0005
+      },
+      "grid_best_score": 0.9951652019302643
+    },
+    {
+      "fold": 1,
+      "grid_best_params": {
+        "model__activation": "tanh",
+        "model__hidden_layer_sizes": [
+          15
+        ],
+        "model__learning_rate": 0.0005
+      },
+      "grid_best_score": 0.995418026975333
+    },
+    {
+      "fold": 2,
+      "grid_best_params": {
+        "model__activation": "relu",
+        "model__hidden_layer_sizes": [
+          15
+        ],
+        "model__learning_rate": 0.005
+      },
+      "grid_best_score": 0.9987644549971421
+    },
+    {
+      "fold": 3,
+      "grid_best_params": {
+        "model__activation": "relu",
+        "model__hidden_layer_sizes": [
+          15
+        ],
+        "model__learning_rate": 0.0005
+      },
+      "grid_best_score": 0.993410060238315
+    },
+    {
+      "fold": 4,
+      "grid_best_params": {
+        "model__activation": "tanh",
+        "model__hidden_layer_sizes": [
+          15
+        ],
+        "model__learning_rate": 0.0005
+      },
+      "grid_best_score": 0.9937809161060546
+    }
+  ],
+  "summary_metrics": {
+    "accuracy": {
+      "mean": 0.971914299021891,
+      "std": 0.019984375917937367
+    },
+    "precision": {
+      "mean": 0.9762579281183932,
+      "std": 0.023919232319211725
+    },
+    "recall": {
+      "mean": 0.9482834994462902,
+      "std": 0.05080812191379517
+    },
+    "specificity": {
+      "mean": 0.9860328638497652,
+      "std": 0.013987450322849145
+    },
+    "f1": {
+      "mean": 0.9613610431913655,
+      "std": 0.028160849218478886
+    },
+    "roc_auc": {
+      "mean": 0.9941824504304033,
+      "std": 0.010452077849373506
+    },
+    "pr_auc": {
+      "mean": 0.9931825361885558,
+      "std": 0.01131721242148431
+    },
+    "mcc": {
+      "mean": 0.9403984929837955,
+      "std": 0.042669529702098204
+    }
+  }
+}
