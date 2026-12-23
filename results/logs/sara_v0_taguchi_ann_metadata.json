@@ -1,0 +1,116 @@
+{
+  "experiment_id": "sara_v0_taguchi_ann",
+  "member": "Sara Essid Tayari",
+  "version": "V0",
+  "model_name": "Taguchi L9 ANN (Mean Accuracy)",
+  "timestamp_utc": "2026-12-23T21:14:31.855732+00:00",
+  "random_seed": 42,
+  "n_folds": 5,
+  "config": {
+    "objective": "mean_accuracy",
+    "factor_levels": {
+      "hidden_units": [
+        15,
+        32,
+        64
+      ],
+      "learning_rate": [
+        0.0005,
+        0.001,
+        0.005
+      ],
+      "weight_decay": [
+        0.0,
+        0.0001,
+        0.001
+      ],
+      "activation": [
+        "sigmoid",
+        "relu",
+        "tanh"
+      ]
+    },
+    "epochs": 120
+  },
+  "per_fold_details": [
+    {
+      "fold": 0,
+      "taguchi_optimal_params": {
+        "hidden_units": 15,
+        "learning_rate": 0.0005,
+        "weight_decay": 0.001,
+        "activation": "sigmoid"
+      }
+    },
+    {
+      "fold": 1,
+      "taguchi_optimal_params": {
+        "hidden_units": 32,
+        "learning_rate": 0.0005,
+        "weight_decay": 0.0001,
+        "activation": "sigmoid"
+      }
+    },
+    {
+      "fold": 2,
+      "taguchi_optimal_params": {
+        "hidden_units": 32,
+        "learning_rate": 0.0005,
+        "weight_decay": 0.001,
+        "activation": "relu"
+      }
+    },
+    {
+      "fold": 3,
+      "taguchi_optimal_params": {
+        "hidden_units": 32,
+        "learning_rate": 0.0005,
+        "weight_decay": 0.001,
+        "activation": "relu"
+      }
+    },
+    {
+      "fold": 4,
+      "taguchi_optimal_params": {
+        "hidden_units": 32,
+        "learning_rate": 0.0005,
+        "weight_decay": 0.0,
+        "activation": "relu"
+      }
+    }
+  ],
+  "summary_metrics": {
+    "accuracy": {
+      "mean": 0.9806862288464524,
+      "std": 0.007311317622394067
+    },
+    "precision": {
+      "mean": 0.982015503875969,
+      "std": 0.029017524114348887
+    },
+    "recall": {
+      "mean": 0.967109634551495,
+      "std": 0.026617265307939692
+    },
+    "specificity": {
+      "mean": 0.988849765258216,
+      "std": 0.018116606854968447
+    },
+    "f1": {
+      "mean": 0.9739356824878092,
+      "std": 0.009741968178492745
+    },
+    "roc_auc": {
+      "mean": 0.9954393891341157,
+      "std": 0.0071104609027638575
+    },
+    "pr_auc": {
+      "mean": 0.9947028891788078,
+      "std": 0.0071644091068965195
+    },
+    "mcc": {
+      "mean": 0.9593807118675984,
+      "std": 0.014958105532419894
+    }
+  }
+}
