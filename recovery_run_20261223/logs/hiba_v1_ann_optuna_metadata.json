@@ -1,0 +1,105 @@
+{
+  "experiment_id": "hiba_v1_ann_optuna",
+  "member": "Hiba Chebbi",
+  "version": "V1",
+  "model_name": "1-Layer ANN + Optuna (Inner CV)",
+  "timestamp_utc": "2026-12-23T14:37:49.639680+00:00",
+  "random_seed": 42,
+  "n_folds": 5,
+  "config": {
+    "n_trials": 15,
+    "inner_cv_splits": 3,
+    "scoring": "roc_auc"
+  },
+  "per_fold_details": [
+    {
+      "fold": 0,
+      "optuna_best_params": {
+        "hidden_units": 8,
+        "activation": "sigmoid",
+        "learning_rate": 0.0014206831612223548,
+        "batch_size": 64,
+        "max_epochs": 120
+      },
+      "optuna_inner_score": 0.9956612336762959
+    },
+    {
+      "fold": 1,
+      "optuna_best_params": {
+        "hidden_units": 96,
+        "activation": "relu",
+        "learning_rate": 0.0003565503135920913,
+        "batch_size": 32,
+        "max_epochs": 80
+      },
+      "optuna_inner_score": 0.9949224761465066
+    },
+    {
+      "fold": 2,
+      "optuna_best_params": {
+        "hidden_units": 80,
+        "activation": "relu",
+        "learning_rate": 0.001343260357810495,
+        "batch_size": 64,
+        "max_epochs": 160
+      },
+      "optuna_inner_score": 0.9987006991162116
+    },
+    {
+      "fold": 3,
+      "optuna_best_params": {
+        "hidden_units": 24,
+        "activation": "tanh",
+        "learning_rate": 0.0003614733193235468,
+        "batch_size": 32,
+        "max_epochs": 80
+      },
+      "optuna_inner_score": 0.9937189464890296
+    },
+    {
+      "fold": 4,
+      "optuna_best_params": {
+        "hidden_units": 16,
+        "activation": "sigmoid",
+        "learning_rate": 0.0005533098227638204,
+        "batch_size": 16,
+        "max_epochs": 80
+      },
+      "optuna_inner_score": 0.9940904893813481
+    }
+  ],
+  "summary_metrics": {
+    "accuracy": {
+      "mean": 0.9771774569166279,
+      "std": 0.009974328455623259
+    },
+    "precision": {
+      "mean": 0.9818181818181818,
+      "std": 0.024896479886598436
+    },
+    "recall": {
+      "mean": 0.9575858250276854,
+      "std": 0.038893141561523646
+    },
+    "specificity": {
+      "mean": 0.9888106416275431,
+      "std": 0.015322284333841972
+    },
+    "f1": {
+      "mean": 0.9688137312682968,
+      "std": 0.014305298215994088
+    },
+    "roc_auc": {
+      "mean": 0.9941213387127241,
+      "std": 0.008995861176255364
+    },
+    "pr_auc": {
+      "mean": 0.9927886853501843,
+      "std": 0.010138151282896806
+    },
+    "mcc": {
+      "mean": 0.9518885891671347,
+      "std": 0.021056332672302017
+    }
+  }
+}

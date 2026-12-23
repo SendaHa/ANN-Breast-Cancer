@@ -24,13 +24,17 @@ SECRET_PATH_MARKERS = ("token", "credential", ".env", "private_key", "id_rsa", "
 
 def detect_environment(environ: Optional[Mapping[str, str]] = None) -> str:
     env = os.environ if environ is None else environ
-    if env.get("KAGGLE_KERNEL_RUN_TYPE") or Path("/kaggle/working").exists():
+
+    if env.get("KAGGLE_KERNEL_RUN_TYPE"):
         return "kaggle"
+
     if env.get("COLAB_GPU") or "google.colab" in str(env.get("PYTHONPATH", "")):
         return "colab"
+
+    if environ is None and Path("/kaggle/working").exists():
+        return "kaggle"
+
     return "local"
-
-
 def get_kaggle_token(secret_name: str = "GITHUB_TOKEN", client: Optional[object] = None) -> str:
     if client is None:
         try:
