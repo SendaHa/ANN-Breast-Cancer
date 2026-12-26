@@ -1,0 +1,65 @@
+{
+  "experiment_id": "adem_v0_adaboost",
+  "member": "Adem Ben Amara",
+  "version": "V0",
+  "model_name": "AdaBoost",
+  "timestamp_utc": "2026-12-26T17:55:14.796611+00:00",
+  "random_seed": 42,
+  "n_folds": 5,
+  "config": {
+    "n_estimators": 150,
+    "learning_rate": 0.5,
+    "max_depth": 1
+  },
+  "per_fold_details": [
+    {
+      "fold": 0
+    },
+    {
+      "fold": 1
+    },
+    {
+      "fold": 2
+    },
+    {
+      "fold": 3
+    },
+    {
+      "fold": 4
+    }
+  ],
+  "summary_metrics": {
+    "accuracy": {
+      "mean": 0.9630957925787922,
+      "std": 0.016865642325093876
+    },
+    "precision": {
+      "mean": 0.9668872987477638,
+      "std": 0.025789942816475182
+    },
+    "recall": {
+      "mean": 0.933997785160576,
+      "std": 0.05104111749176924
+    },
+    "specificity": {
+      "mean": 0.9804381846635369,
+      "std": 0.015871010857110023
+    },
+    "f1": {
+      "mean": 0.9492391365933006,
+      "std": 0.023820949372727124
+    },
+    "roc_auc": {
+      "mean": 0.9929285012399982,
+      "std": 0.006115625183674793
+    },
+    "pr_auc": {
+      "mean": 0.990610414200248,
+      "std": 0.007132263602232567
+    },
+    "mcc": {
+      "mean": 0.9217199309383981,
+      "std": 0.036440129127034
+    }
+  }
+}
