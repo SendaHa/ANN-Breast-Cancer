@@ -321,7 +321,51 @@ The V2 configuration tuned on the first outer fold was refitted on every outer-t
 
 Mean ROC-AUC stays above 0.99 in every tested condition. The small non-monotonic changes are within fold-to-fold variation and do not mean that noise, missing values, or a smaller training set improve the model.
 
-### 10.5 Output Files
+### 10.5 References, Decision Threshold, and Ablation
+
+#### Simple References
+
+Logistic Regression and Random Forest use scikit-learn default settings and the same 5 outer folds.
+
+| Model | Accuracy | Malignant Recall | F1-score | Missed cancers | False alarms | McNemar p vs V2 |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Logistic Regression | 97.37% | 94.36% | 96.33% | 12 | 3 | 1.000 |
+| Random Forest | 95.43% | 93.41% | 93.81% | 14 | 12 | 0.031 |
+| V0 | 97.19% | 94.82% | 96.12% | 11 | 5 | 0.754 |
+| V1 | 97.19% | 95.28% | 96.15% | 10 | 6 | 0.754 |
+| V2 | 97.54% | 94.36% | 96.56% | 12 | 2 | - |
+
+V2 makes significantly fewer errors than Random Forest with the McNemar test, but the Wilcoxon test on F1-score does not confirm it (p = 0.062). Logistic Regression is statistically indistinguishable from V2, so the extra complexity of the ANN brings little on this small dataset.
+
+#### Decision Threshold
+
+For each outer fold, the threshold was chosen on inner 3-fold predictions by maximizing the F2-score, which gives more weight to recall. The outer test fold was not used.
+
+| Model | Threshold | Accuracy | Malignant Recall | F1-score | Missed cancers | False alarms | Recall p-value |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| V0 | 0.50 (default) | 97.19% | 94.82% | 96.12% | 11 | 5 | - |
+| V0 | tuned (mean 0.33) | 97.37% | 96.22% | 96.44% | 8 | 7 | 0.50 |
+| V1 | 0.50 (default) | 97.19% | 95.28% | 96.15% | 10 | 6 | - |
+| V1 | tuned (mean 0.26) | 97.19% | 97.17% | 96.27% | 6 | 10 | 0.25 |
+| V2 | 0.50 (default) | 97.54% | 94.36% | 96.56% | 12 | 2 | - |
+| V2 | tuned (mean 0.34) | 96.67% | 95.76% | 95.56% | 9 | 10 | 1.00 |
+
+Lowering the threshold finds more cancers in all three versions but raises more false alarms. V1 gives the best trade-off: missed cancers fall from 10 to 6 with the same mean Accuracy, while false alarms rise from 6 to 10. The recall gains are not statistically significant with 5 folds.
+
+#### Ablation of Dropout and Batch Normalization
+
+The architecture (128, 64, 32) and every other setting are fixed. Values are means over 3 random seeds and 5 folds.
+
+| Variant | Accuracy | Malignant Recall | F1-score | ROC-AUC | Missed cancers | False alarms | F1 p-value vs neither |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Neither | 97.19% | 95.75% | 96.22% | 99.34% | 9.0 | 7.0 | - |
+| Dropout only | 97.31% | 96.23% | 96.39% | 99.46% | 8.0 | 7.3 | 0.625 |
+| BatchNorm only | 96.37% | 94.81% | 95.13% | 99.31% | 11.0 | 9.7 | 0.125 |
+| Dropout + BatchNorm | 97.13% | 96.38% | 96.15% | 99.53% | 7.7 | 8.7 | 1.000 |
+
+Dropout alone has the highest mean F1-score, and Batch Normalization alone has the lowest. Using both gives the best recall and ROC-AUC. None of the F1 differences is significant, so these are trends only.
+
+### 10.6 Output Files
 
 **Tables (`results/tables/`):**
 
@@ -332,6 +376,9 @@ Mean ROC-AUC stays above 0.99 in every tested condition. The small non-monotonic
 - `senda_noise_robustness.csv`
 - `senda_missingness_robustness.csv`
 - `senda_training_size_robustness.csv`
+- `senda_references_comparison.csv`
+- `senda_threshold_folds.csv` and `senda_threshold_summary.csv`
+- `senda_ablation_runs.csv` and `senda_ablation_summary.csv`
 
 **Figures (`results/figures/`):**
 
@@ -343,9 +390,9 @@ Mean ROC-AUC stays above 0.99 in every tested condition. The small non-monotonic
 
 The experiment IDs are `senda_v0_ann_2layer_optuna`, `senda_v1_ann_3layer_optuna`, and `senda_v2_deep_ann_dropout_bn_optuna`.
 
-### 10.6 Summary
+### 10.7 Summary
 
-The three tuned models perform at a very similar level, with mean Accuracy between 97.19% and 97.54% and mean ROC-AUC around 99.5%. V2 leads on most mean metrics, without a statistically significant difference, and V1 has the best mean Malignant Recall. These results describe the WDBC dataset only. They do not establish clinical readiness or replace external validation.
+The three tuned models perform at a very similar level, with mean Accuracy between 97.19% and 97.54% and mean ROC-AUC around 99.5%. V2 leads on most mean metrics, without a statistically significant difference, and V1 has the best mean Malignant Recall. With a tuned decision threshold, V1 misses 6 cancers out of 212 instead of 10, at the cost of 4 more false alarms. Logistic Regression performs almost as well as the ANNs. These results describe the WDBC dataset only. They do not establish clinical readiness or replace external validation.
 
 ## 11. Team Member Assignments
 
