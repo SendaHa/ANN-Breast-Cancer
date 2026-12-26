@@ -1,0 +1,9 @@
+comparison,metric,wilcoxon_pvalue,significant,mcnemar_pvalue
+V0_vs_V1,accuracy,0.25,False,0.179688
+V0_vs_V1,f1,0.25,False,
+V0_vs_V1,roc_auc,0.625,False,
+V0_vs_V1,mcc,0.25,False,
+V0_vs_V2,accuracy,0.75,False,0.507812
+V0_vs_V2,f1,0.75,False,
+V0_vs_V2,roc_auc,0.25,False,
+V0_vs_V2,mcc,0.5,False,

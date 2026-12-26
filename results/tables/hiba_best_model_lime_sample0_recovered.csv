@@ -1,0 +1,9 @@
+feature_condition,weight
+radius_se > 0.48,0.273022
+area_se > 45.39,0.251949
+texture_worst <= 21.07,-0.250871
+concave_points_worst > 0.16,0.240664
+concave_points_mean > 0.07,0.221453
+radius_worst > 18.65,0.194101
+area_worst > 1067.00,0.183471
+compactness_se > 0.03,-0.159032
