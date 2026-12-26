@@ -131,13 +131,14 @@ def run_experiments(
     )
 
     # V1: S/N-Ratio Taguchi ANN (Original Contribution – stability-oriented Larger-is-Better)
-    v1_effects_fold0: Optional[pd.DataFrame] = None
+    effects = []
+    ranks = []
+    grid_logs = []
     v1_taguchi_logs: List[pd.DataFrame] = []
 
     def taguchi_sn_factory(
         X_train: pd.DataFrame, y_train: pd.Series, fold_id: int
     ) -> Tuple[Any, Dict[str, Any]]:
-        nonlocal v1_effects_fold0
         fold_seed = seed + fold_id * 100
         t_res = run_taguchi_l9_search(
             X_train,
@@ -152,8 +153,8 @@ def run_experiments(
         t_df = t_res["trials_table"].copy()
         t_df["outer_fold"] = fold_id
         v1_taguchi_logs.append(t_df)
-        if fold_id == 0:
-            v1_effects_fold0 = t_res["main_effects_table"].copy()
+        effects.append(t_res["main_effects_table"].assign(outer_fold=fold_id))
+        ranks.append(t_res["factor_ranks"].assign(outer_fold=fold_id))
 
         opt_params = t_res["optimal_params"]
         pipe = _build_from_taguchi(opt_params, fold_seed)
@@ -212,6 +213,9 @@ def run_experiments(
             refit=True,
         )
         gs.fit(X_train, y_train)
+        grid_logs.append(pd.DataFrame(gs.cv_results_)[
+            ["params", "mean_test_score", "std_test_score", "rank_test_score"]
+        ].assign(outer_fold=fold_id))
         return gs.best_estimator_, {
             "grid_best_params": gs.best_params_,
             "grid_best_score": float(gs.best_score_),
@@ -252,11 +256,18 @@ def run_experiments(
             pd.concat(v1_taguchi_logs, ignore_index=True).to_csv(
                 tables_dir / "sara_taguchi_l9_sn_trials.csv", index=False
             )
-        if v1_effects_fold0 is not None:
+        pd.concat(grid_logs).to_csv(tables_dir / "sara_grid_trials.csv", index=False)
+        pd.concat(ranks).to_csv(tables_dir / "sara_factor_ranks.csv", index=False)
+        if effects:
+            all_effects = pd.concat(effects, ignore_index=True)
+            all_effects.to_csv(tables_dir / "sara_main_effects.csv", index=False)
+            mean_effects = all_effects.groupby(
+                ["factor", "level_index", "level_value"], sort=False, as_index=False
+            )["avg_sn_ratio_db"].mean()
             fig_paths["taguchi_effects"] = str(
                 _plot_taguchi_effects(
-                    v1_effects_fold0,
-                    "Sara Essid Tayari – Taguchi L9 S/N Ratio Main Effects (Fold 0)",
+                    mean_effects,
+                    "Sara Essid Tayari – Taguchi L9 S/N Ratio Main Effects (mean across outer folds)",
                     fig_dir / "sara_taguchi_main_effects.png",
                 )
             )
