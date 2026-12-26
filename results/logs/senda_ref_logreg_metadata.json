@@ -1,0 +1,63 @@
+{
+  "experiment_id": "senda_ref_logreg",
+  "member": "Senda Hajri",
+  "version": "REF",
+  "model_name": "Logistic Regression",
+  "timestamp_utc": "2026-12-26T15:53:46.884360+00:00",
+  "random_seed": 42,
+  "n_folds": 5,
+  "config": {
+    "settings": "scikit-learn defaults, not tuned"
+  },
+  "per_fold_details": [
+    {
+      "fold": 0
+    },
+    {
+      "fold": 1
+    },
+    {
+      "fold": 2
+    },
+    {
+      "fold": 3
+    },
+    {
+      "fold": 4
+    }
+  ],
+  "summary_metrics": {
+    "accuracy": {
+      "mean": 0.9736686849868033,
+      "std": 0.018589799576866343
+    },
+    "precision": {
+      "mean": 0.9862579281183933,
+      "std": 0.0203882679936426
+    },
+    "recall": {
+      "mean": 0.9436323366555925,
+      "std": 0.05865457678588953
+    },
+    "specificity": {
+      "mean": 0.9915884194053209,
+      "std": 0.012575980563728799
+    },
+    "f1": {
+      "mean": 0.9633408685451746,
+      "std": 0.026824281446710663
+    },
+    "roc_auc": {
+      "mean": 0.9953143278274297,
+      "std": 0.005976224138410536
+    },
+    "pr_auc": {
+      "mean": 0.9942986893387038,
+      "std": 0.00641732170173431
+    },
+    "mcc": {
+      "mean": 0.9447044175060105,
+      "std": 0.03854924064394394
+    }
+  }
+}

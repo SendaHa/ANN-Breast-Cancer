@@ -1,0 +1,5 @@
+variant,accuracy,recall,specificity,f1,roc_auc,f1_sd,missed_cancers,false_alarms,p_f1_vs_neither
+Neither,0.9719,0.9575,0.9805,0.9622,0.9934,0.0155,9.0,7.0,
+Dropout only,0.9731,0.9623,0.9796,0.9639,0.9946,0.0167,8.0,7.3,0.625
+BatchNorm only,0.9637,0.9481,0.973,0.9513,0.9931,0.0157,11.0,9.7,0.125
+Dropout + BatchNorm,0.9713,0.9638,0.9758,0.9615,0.9953,0.0268,7.7,8.7,1.0
