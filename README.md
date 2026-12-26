@@ -227,129 +227,125 @@ print(result["summary"])
 
 ## 10. Senda Hajri – Deep ANN Experimental Results
 
-This section summarizes the experiments conducted for the Senda deep ANN track using the WDBC dataset. Three ANN architectures were evaluated under the project's shared outer-fold evaluation workflow.
+This section reports the Deep ANN track on the WDBC dataset. Three architectures were tuned with Optuna and evaluated on the project's shared outer folds. The executed notebook is `notebooks/members/senda_deep_ann.ipynb`.
 
-### 10.1 Model Architectures
+### 10.1 Models and Tuning
 
 | Version | Architecture |
 | :--- | :--- |
-| **V0** | 2-layer ANN |
-| **V1** | 3-layer ANN |
-| **V2** | Deep ANN with Dropout and Batch Normalization |
+| **V0** | 2-layer ANN + Optuna |
+| **V1** | 3-layer ANN + Optuna |
+| **V2** | 3-layer ANN + Dropout + Batch Normalization + Weight Decay + Early Stopping + Optuna |
 
-### 10.2 Model Performance Comparison
+- **Nested cross-validation:** 5 outer folds, with an inner 3-fold CV on each outer-training fold. The outer test fold is not used during tuning.
+- **Search:** Optuna TPE, 20 trials per outer fold and per version, maximizing the inner ROC-AUC.
+- **Tuned parameters:** units per layer, activation, learning rate, batch size, number of epochs, weight decay, and dropout rate (V2 only).
 
-The following values are the reported mean metrics from the experiment outputs.
+### 10.2 Model Performance
 
-| Model | Accuracy | Malignant Recall | F1-score | ROC-AUC |
+Mean ± standard deviation over the 5 outer test folds:
+
+| Model | Accuracy | Precision | Malignant Recall | Specificity |
 | :--- | ---: | ---: | ---: | ---: |
-| V0 – 2-layer ANN | 97.54% | 95.29% | 96.62% | 99.44% |
-| V1 – 3-layer ANN | 97.72% | 95.76% | 96.89% | 99.51% |
-| **V2 – Deep ANN + Dropout + BatchNorm** | **97.89%** | **97.17%** | **97.17%** | **99.60%** |
+| V0: 2-layer ANN + Optuna | 97.19% ± 1.90 | 97.65% ± 2.37 | 94.82% ± 5.35 | 98.60% ± 1.40 |
+| V1: 3-layer ANN + Optuna | 97.19% ± 1.57 | 97.20% ± 2.56 | 95.28% ± 4.71 | 98.33% ± 1.53 |
+| V2: Deep ANN + Dropout + BatchNorm + Optuna | 97.54% ± 1.90 | 99.07% ± 1.27 | 94.36% ± 5.87 | 99.44% ± 0.77 |
 
-**Observed result:** V2 achieved the highest reported mean Accuracy, Malignant Recall, F1-score, and ROC-AUC among these three ANN versions.
+| Model | F1-score | ROC-AUC | PR-AUC | MCC |
+| :--- | ---: | ---: | ---: | ---: |
+| V0: 2-layer ANN + Optuna | 96.12% ± 2.69 | 99.48% ± 0.90 | 99.37% ± 1.03 | 94.05% ± 4.07 |
+| V1: 3-layer ANN + Optuna | 96.15% ± 2.23 | 99.48% ± 0.95 | 99.36% ± 1.12 | 94.05% ± 3.41 |
+| V2: Deep ANN + Dropout + BatchNorm + Optuna | 96.56% ± 2.75 | 99.51% ± 0.66 | 99.38% ± 0.74 | 94.84% ± 3.94 |
 
-**Statistical caution:** The available paired statistical test outputs did not establish a statistically significant improvement at the 0.05 significance level. The numerical ranking should therefore not be interpreted as proof that V2 is statistically superior to V0 or V1.
+Predictions pooled over the 5 outer test folds (212 malignant and 357 benign samples):
+
+| Model | Detected cancers (TP) | Missed cancers (FN) | False alarms (FP) | TN |
+| :--- | ---: | ---: | ---: | ---: |
+| V0 | 201 | 11 | 5 | 352 |
+| V1 | 202 | 10 | 6 | 351 |
+| V2 | 200 | 12 | 2 | 355 |
+
+**Observed result:** V2 has the highest mean Accuracy, Precision, Specificity, F1-score, ROC-AUC, PR-AUC, and MCC. V1 has the highest mean Malignant Recall. V2 raises the fewest false alarms but misses slightly more cancers than V0 and V1, which matters in a diagnostic setting.
+
+**Statistical caution:** V1 and V2 were each compared with V0 using Wilcoxon signed-rank and McNemar tests. None of the differences is significant at the 0.05 level (smallest p-value: 0.50). With only 5 folds, the two-sided Wilcoxon test cannot reach p < 0.05. V2 should not be presented as statistically superior.
 
 ### 10.3 Explainable AI (XAI)
 
-Explainability was evaluated using three complementary techniques:
+The analysis uses V2, the version with the highest mean ROC-AUC, on the first outer fold.
 
-- **Permutation Feature Importance:** Measures the decrease in model performance after randomly permuting a feature.
-- **SHAP:** Estimates each feature's contribution to model predictions.
-- **LIME:** Provides a local explanation for an individual prediction.
+| Rank | Permutation Importance | Value | SHAP | Mean absolute value |
+| ---: | :--- | ---: | :--- | ---: |
+| 1 | `concavity_worst` | 0.0038 | `concavity_worst` | 0.0388 |
+| 2 | `radius_se` | 0.0037 | `area_mean` | 0.0377 |
+| 3 | `smoothness_worst` | 0.0036 | `area_se` | 0.0338 |
+| 4 | `area_mean` | 0.0031 | `smoothness_worst` | 0.0333 |
+| 5 | `perimeter_se` | 0.0031 | `area_worst` | 0.0264 |
 
-The leading features reported by the global importance methods were:
+**Interpretation:** `concavity_worst` ranks first with both methods, but the leading features are very close to each other, so the exact order should be read with caution.
 
-| Method | Highest-ranked feature | Reported importance |
-| :--- | :--- | ---: |
-| Permutation Importance | `concavity_worst` | 0.007206 |
-| SHAP | `concavity_worst` | 0.049705 |
+**LIME (one test sample):** `area_mean > 761.50` (+0.198) and `area_se > 45.39` (+0.191) push the prediction most strongly towards Malignant, while `fractal_dimension_se > 0.00` (-0.165) pushes it towards Benign. This explains one prediction only.
 
-For the displayed LIME example (Sample 0), `concavity_worst > 0.39` had a positive weight of `0.216843` for the Malignant class, while `texture_worst <= 21.07` had a negative weight of `-0.194220`.
+**Scope:** these explanations describe one fold, not the whole cross-validation.
 
-**Interpretation:** `concavity_worst` was the top-ranked feature in both reported global importance tables. LIME explains only the selected sample and should not be generalized to every patient or prediction.
+### 10.4 Robustness
 
-**Evaluation scope:** The reported XAI analysis used the first outer fold's fitted pipeline and held-out evaluation fold. These explanations are fold-specific rather than a pooled explanation across all outer folds.
-
-### 10.4 Robustness and Stability Analysis
-
-Robustness was evaluated by injecting Gaussian noise, simulating missing feature values, and varying the training-set fraction. The helper functions refit cloned pipelines on each outer training fold and evaluate on the corresponding outer test fold.
+The V2 configuration tuned on the first outer fold was refitted on every outer-training fold and evaluated on the matching test fold. The reference score therefore differs slightly from section 10.2, where each fold has its own tuned parameters.
 
 #### Gaussian Noise
 
 | Noise level | Mean ROC-AUC | Standard deviation |
 | ---: | ---: | ---: |
-| 0% | 0.995966 | 0.007931 |
-| 5% | 0.995702 | 0.008327 |
-| 10% | 0.995502 | 0.008426 |
-| 20% | 0.990950 | 0.010945 |
-
-The mean ROC-AUC remained approximately 0.991 at the 20% noise level.
+| 0% | 0.9952 | 0.0070 |
+| 5% | 0.9953 | 0.0069 |
+| 10% | 0.9947 | 0.0084 |
+| 20% | 0.9919 | 0.0090 |
 
 #### Missing Values
 
 | Missing rate | Mean ROC-AUC | Standard deviation |
 | ---: | ---: | ---: |
-| 0% | 0.995966 | 0.007931 |
-| 5% | 0.994772 | 0.008978 |
-| 10% | 0.995969 | 0.007184 |
-| 20% | 0.993633 | 0.009800 |
+| 0% | 0.9952 | 0.0070 |
+| 5% | 0.9952 | 0.0058 |
+| 10% | 0.9944 | 0.0073 |
+| 20% | 0.9934 | 0.0054 |
 
-The results show relatively stable mean ROC-AUC under the tested missingness rates. Small non-monotonic differences can occur due to fold-level and random variation; they should not be interpreted as evidence that missing values improve model performance.
-
-#### Training-Size Sensitivity
+#### Training-Set Size
 
 | Training fraction | Mean ROC-AUC | Standard deviation |
 | ---: | ---: | ---: |
-| 20% | 0.988638 | 0.014205 |
-| 40% | 0.994965 | 0.006832 |
-| 60% | 0.996631 | 0.005595 |
-| 80% | 0.995577 | 0.007656 |
-| 100% | 0.995966 | 0.007931 |
+| 20% | 0.9932 | 0.0075 |
+| 40% | 0.9933 | 0.0068 |
+| 60% | 0.9952 | 0.0054 |
+| 80% | 0.9962 | 0.0050 |
+| 100% | 0.9952 | 0.0070 |
 
-Performance was lower when training on only 20% of each outer training fold. The small differences between the 60%, 80%, and 100% settings should be interpreted cautiously and do not establish that a smaller training set is inherently better.
+Mean ROC-AUC stays above 0.99 in every tested condition. The small non-monotonic changes are within fold-to-fold variation and do not mean that noise, missing values, or a smaller training set improve the model.
 
-### 10.5 Results and Figures
-
-The experiment outputs are stored in the repository's `results/` directory.
+### 10.5 Output Files
 
 **Tables (`results/tables/`):**
 
-- `senda_comparison.csv`
-- `senda_statistical_tests.csv`
-- `senda_v0_ann_2layer_folds.csv`
-- `senda_v0_ann_2layer_oof.csv`
-- `senda_v0_ann_2layer_summary.csv`
-- `senda_v1_ann_3layer_folds.csv`
-- `senda_v1_ann_3layer_oof.csv`
-- `senda_v1_ann_3layer_summary.csv`
-- `senda_v2_deep_ann_dropout_bn_folds.csv`
-- `senda_v2_deep_ann_dropout_bn_oof.csv`
-- `senda_v2_deep_ann_dropout_bn_summary.csv`
+- `senda_optuna_comparison.csv`
+- `senda_optuna_statistical_tests.csv`
+- `<experiment_id>_folds.csv`, `<experiment_id>_summary.csv`, and `<experiment_id>_oof.csv`
+- `senda_v0_optuna_trials_fold_0.csv` to `senda_v2_optuna_trials_fold_4.csv` (one file per version and outer fold)
 - `senda_noise_robustness.csv`
 - `senda_missingness_robustness.csv`
-- `senda_robustness_training_size.csv`
+- `senda_training_size_robustness.csv`
 
 **Figures (`results/figures/`):**
 
-- `senda_metrics_comparison.png`
-- `senda_roc_confusion.png`
+- `senda_optuna_metrics_comparison.png`
+- `senda_optuna_roc_confusion.png`
 - `senda_xai_importance.png`
 
-**Model metadata:**
+**Metadata (`results/logs/`):** `<experiment_id>_metadata.json`, including the best parameters of each fold.
 
-- `senda_v0_ann_2layer_metadata.json`
-- `senda_v1_ann_3layer_metadata.json`
-- `senda_v2_deep_ann_dropout_bn_metadata.json`
-
-> File names above reflect the reported GitHub results listing. Check the repository if a particular artifact has been renamed or moved.
+The experiment IDs are `senda_v0_ann_2layer_optuna`, `senda_v1_ann_3layer_optuna`, and `senda_v2_deep_ann_dropout_bn_optuna`.
 
 ### 10.6 Summary
 
-Across the three evaluated architectures, V2 achieved the highest reported mean metrics. The XAI results consistently ranked `concavity_worst` as the leading feature in both Permutation Importance and SHAP. The robustness experiments showed that the evaluated pipeline retained a high mean ROC-AUC under the tested noise, missingness, and training-size conditions.
-
-These findings describe the experiments conducted on the WDBC dataset. They do not establish clinical readiness or replace independent external validation.
+The three tuned models perform at a very similar level, with mean Accuracy between 97.19% and 97.54% and mean ROC-AUC around 99.5%. V2 leads on most mean metrics, without a statistically significant difference, and V1 has the best mean Malignant Recall. These results describe the WDBC dataset only. They do not establish clinical readiness or replace external validation.
 
 ## 11. Team Member Assignments
 
