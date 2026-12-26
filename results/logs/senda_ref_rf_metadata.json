@@ -1,0 +1,63 @@
+{
+  "experiment_id": "senda_ref_rf",
+  "member": "Senda Hajri",
+  "version": "REF",
+  "model_name": "Random Forest",
+  "timestamp_utc": "2026-12-26T15:53:48.320167+00:00",
+  "random_seed": 42,
+  "n_folds": 5,
+  "config": {
+    "settings": "scikit-learn defaults, not tuned"
+  },
+  "per_fold_details": [
+    {
+      "fold": 0
+    },
+    {
+      "fold": 1
+    },
+    {
+      "fold": 2
+    },
+    {
+      "fold": 3
+    },
+    {
+      "fold": 4
+    }
+  ],
+  "summary_metrics": {
+    "accuracy": {
+      "mean": 0.9543393882937432,
+      "std": 0.014335967425776775
+    },
+    "precision": {
+      "mean": 0.9462623020967051,
+      "std": 0.043619574486641215
+    },
+    "recall": {
+      "mean": 0.934108527131783,
+      "std": 0.06070892638440829
+    },
+    "specificity": {
+      "mean": 0.9664710485133021,
+      "std": 0.03040764486474497
+    },
+    "f1": {
+      "mean": 0.938062891295823,
+      "std": 0.020792650376510714
+    },
+    "roc_auc": {
+      "mean": 0.9885484634768126,
+      "std": 0.009245264848297031
+    },
+    "pr_auc": {
+      "mean": 0.9869200344208547,
+      "std": 0.008405616718603067
+    },
+    "mcc": {
+      "mean": 0.9045485936057531,
+      "std": 0.029699146313675432
+    }
+  }
+}
