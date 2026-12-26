@@ -2,6 +2,7 @@ member: "Senda Hajri"
 slug: "senda"
 team: "ANN"
 random_seed: 42
+# Fixed settings used before Optuna. The ablation study uses v2_deep_bn_dropout.
 v0_two_layer:
   hidden_layer_sizes: [64, 32]
   activation: "relu"
@@ -24,3 +25,30 @@ v2_deep_bn_dropout:
   max_epochs: 180
   batch_size: 32
   early_stopping: true
+
+# Final experiments: nested Optuna tuning (experiments/senda_deep_ann.py)
+optuna:
+  n_trials: 20
+  quick_n_trials: 2
+  inner_cv_splits: 3
+  scoring: "roc_auc"
+# layers: [low, high, step] of the units searched in each hidden layer
+optuna_versions:
+  V0:
+    experiment_id: "senda_v0_ann_2layer_optuna"
+    model_name: "2-Layer ANN + Optuna"
+    layers: [[32, 128, 16], [16, 96, 16]]
+    tune_dropout: false
+    base: {hidden_layer_sizes: [64, 32], early_stopping: false, use_batch_norm: false}
+  V1:
+    experiment_id: "senda_v1_ann_3layer_optuna"
+    model_name: "3-Layer ANN + Optuna"
+    layers: [[64, 192, 32], [32, 128, 16], [16, 96, 16]]
+    tune_dropout: false
+    base: {hidden_layer_sizes: [128, 64, 32], early_stopping: false, use_batch_norm: false}
+  V2:
+    experiment_id: "senda_v2_deep_ann_dropout_bn_optuna"
+    model_name: "Deep ANN + Dropout + BatchNorm + Optuna"
+    layers: [[64, 192, 32], [32, 128, 16], [16, 96, 16]]
+    tune_dropout: true
+    base: {hidden_layer_sizes: [128, 64, 32], early_stopping: true, use_batch_norm: true}

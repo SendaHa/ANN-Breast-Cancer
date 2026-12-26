@@ -1,0 +1,11 @@
+feature,mean_abs_shap
+concavity_worst,0.038777
+area_mean,0.037681
+area_se,0.033836
+smoothness_worst,0.033272
+area_worst,0.026418
+radius_se,0.026092
+concave_points_worst,0.025752
+perimeter_se,0.024425
+texture_worst,0.018097
+symmetry_worst,0.017795

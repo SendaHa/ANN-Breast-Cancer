@@ -1,0 +1,9 @@
+feature_condition,weight
+area_mean > 761.50,0.197674
+area_se > 45.39,0.191282
+area_worst > 1067.00,0.169147
+fractal_dimension_se > 0.00,-0.164994
+concavity_worst > 0.39,0.151724
+perimeter_se > 3.28,0.148944
+concave_points_worst > 0.16,0.136617
+radius_se > 0.48,0.134775
