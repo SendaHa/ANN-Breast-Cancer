@@ -1,0 +1,67 @@
+{
+  "experiment_id": "taher_v2_stacking_ann",
+  "member": "Taher Menchawi",
+  "version": "V2",
+  "model_name": "Stacking (ANN Meta-Learner)",
+  "timestamp_utc": "2026-12-29T14:37:55.404181+00:00",
+  "random_seed": 42,
+  "n_folds": 5,
+  "config": {
+    "cv": 3,
+    "meta_hidden_units": [
+      16,
+      8
+    ]
+  },
+  "per_fold_details": [
+    {
+      "fold": 0
+    },
+    {
+      "fold": 1
+    },
+    {
+      "fold": 2
+    },
+    {
+      "fold": 3
+    },
+    {
+      "fold": 4
+    }
+  ],
+  "summary_metrics": {
+    "accuracy": {
+      "mean": 0.9701443875174662,
+      "std": 0.018163769858928678
+    },
+    "precision": {
+      "mean": 0.9678405499915798,
+      "std": 0.024534093148427652
+    },
+    "recall": {
+      "mean": 0.953045404208195,
+      "std": 0.05940380393021421
+    },
+    "specificity": {
+      "mean": 0.9803599374021911,
+      "std": 0.01600821171226265
+    },
+    "f1": {
+      "mean": 0.9591540013889983,
+      "std": 0.02618245741067307
+    },
+    "roc_auc": {
+      "mean": 0.9956281833984093,
+      "std": 0.005026496695765328
+    },
+    "pr_auc": {
+      "mean": 0.9944428816171718,
+      "std": 0.006008976601115341
+    },
+    "mcc": {
+      "mean": 0.9372044010810298,
+      "std": 0.03846748243366047
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "experiment_id": "taher_v0_voting",
+  "member": "Taher Menchawi",
+  "version": "V0",
+  "model_name": "Soft Voting (ANN + RF + XGBoost)",
+  "timestamp_utc": "2026-12-29T14:35:43.137071+00:00",
+  "random_seed": 42,
+  "n_folds": 5,
+  "config": {
+    "weights": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "per_fold_details": [
+    {
+      "fold": 0
+    },
+    {
+      "fold": 1
+    },
+    {
+      "fold": 2
+    },
+    {
+      "fold": 3
+    },
+    {
+      "fold": 4
+    }
+  ],
+  "summary_metrics": {
+    "accuracy": {
+      "mean": 0.9754075454122031,
+      "std": 0.011413568456671437
+    },
+    "precision": {
+      "mean": 0.9770202020202021,
+      "std": 0.022505936819498355
+    },
+    "recall": {
+      "mean": 0.9575858250276855,
+      "std": 0.04191696983856699
+    },
+    "specificity": {
+      "mean": 0.9859937402190923,
+      "std": 0.013987450322849145
+    },
+    "f1": {
+      "mean": 0.9664697337048682,
+      "std": 0.016059015034244697
+    },
+    "roc_auc": {
+      "mean": 0.995566443449673,
+      "std": 0.004430324595699769
+    },
+    "pr_auc": {
+      "mean": 0.9945307769028657,
+      "std": 0.005222798951437882
+    },
+    "mcc": {
+      "mean": 0.9480813012867945,
+      "std": 0.024497001734541828
+    }
+  }
+}
