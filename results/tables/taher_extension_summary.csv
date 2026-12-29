@@ -1,0 +1,8 @@
+model,accuracy,recall,f1,roc_auc,missed_cancers,false_alarms,p_f1_vs_reference
+All three (V0),0.9754,0.9576,0.9665,0.9956,9,5,
+ANN alone,0.9737,0.9484,0.9636,0.9936,11,4,0.75
+Random Forest alone,0.9613,0.9481,0.9481,0.9911,11,11,0.125
+XGBoost alone,0.9666,0.9528,0.9548,0.9934,10,9,0.188
+Without ANN,0.9684,0.9528,0.9572,0.993,10,8,0.5
+Without Random Forest,0.9789,0.9577,0.9709,0.996,9,3,0.875
+Without XGBoost,0.9737,0.953,0.964,0.9958,10,5,0.875
