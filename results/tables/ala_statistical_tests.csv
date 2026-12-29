@@ -1,0 +1,9 @@
+baseline,challenger,metric,wilcoxon_p,wilcoxon_sig,mcnemar_p,mcnemar_sig
+ala_v0_bagging,ala_v1_random_forest,accuracy,0.375,False,0.3876953125,False
+ala_v0_bagging,ala_v1_random_forest,f1,0.25,False,0.3876953125,False
+ala_v0_bagging,ala_v1_random_forest,roc_auc,0.625,False,0.3876953125,False
+ala_v0_bagging,ala_v1_random_forest,mcc,0.25,False,0.3876953125,False
+ala_v0_bagging,ala_v2_extra_trees,accuracy,0.125,False,0.0224609375,True
+ala_v0_bagging,ala_v2_extra_trees,f1,0.125,False,0.0224609375,True
+ala_v0_bagging,ala_v2_extra_trees,roc_auc,0.4375,False,0.0224609375,True
+ala_v0_bagging,ala_v2_extra_trees,mcc,0.125,False,0.0224609375,True
