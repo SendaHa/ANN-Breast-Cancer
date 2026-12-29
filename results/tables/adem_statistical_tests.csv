@@ -1,0 +1,9 @@
+baseline,challenger,metric,wilcoxon_p,wilcoxon_sig,mcnemar_p,mcnemar_sig
+adem_v0_adaboost,adem_v1_gradient_boosting,accuracy,0.25,False,0.4239501953125,False
+adem_v0_adaboost,adem_v1_gradient_boosting,f1,0.125,False,0.4239501953125,False
+adem_v0_adaboost,adem_v1_gradient_boosting,roc_auc,0.625,False,0.4239501953125,False
+adem_v0_adaboost,adem_v1_gradient_boosting,mcc,0.1875,False,0.4239501953125,False
+adem_v0_adaboost,adem_v2_xgboost,accuracy,0.75,False,0.79052734375,False
+adem_v0_adaboost,adem_v2_xgboost,f1,0.375,False,0.79052734375,False
+adem_v0_adaboost,adem_v2_xgboost,roc_auc,0.8125,False,0.79052734375,False
+adem_v0_adaboost,adem_v2_xgboost,mcc,0.625,False,0.79052734375,False

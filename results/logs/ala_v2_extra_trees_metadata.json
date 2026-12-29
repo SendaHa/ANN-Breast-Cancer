@@ -1,0 +1,66 @@
+{
+  "experiment_id": "ala_v2_extra_trees",
+  "member": "Ala Bouhlila",
+  "version": "V2",
+  "model_name": "Extra Trees",
+  "timestamp_utc": "2026-12-29T22:09:50.766008+00:00",
+  "random_seed": 42,
+  "n_folds": 5,
+  "config": {
+    "n_estimators": 200,
+    "max_depth": null,
+    "min_samples_leaf": 1,
+    "class_weight": "balanced"
+  },
+  "per_fold_details": [
+    {
+      "fold": 0
+    },
+    {
+      "fold": 1
+    },
+    {
+      "fold": 2
+    },
+    {
+      "fold": 3
+    },
+    {
+      "fold": 4
+    }
+  ],
+  "summary_metrics": {
+    "accuracy": {
+      "mean": 0.968390001552554,
+      "std": 0.018160020554642414
+    },
+    "precision": {
+      "mean": 0.9678068308503092,
+      "std": 0.032445682651672345
+    },
+    "recall": {
+      "mean": 0.9481727574750831,
+      "std": 0.05345178951172832
+    },
+    "specificity": {
+      "mean": 0.9804773082942096,
+      "std": 0.021038002565026435
+    },
+    "f1": {
+      "mean": 0.9567523662000813,
+      "std": 0.025522926645679202
+    },
+    "roc_auc": {
+      "mean": 0.9933595977241572,
+      "std": 0.00633403582972802
+    },
+    "pr_auc": {
+      "mean": 0.9912838696281938,
+      "std": 0.0073026285360696325
+    },
+    "mcc": {
+      "mean": 0.9333838165330682,
+      "std": 0.03862617085008452
+    }
+  }
+}

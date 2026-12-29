@@ -1,0 +1,66 @@
+{
+  "experiment_id": "adem_v1_gradient_boosting",
+  "member": "Adem Ben Amara",
+  "version": "V1",
+  "model_name": "Gradient Boosting",
+  "timestamp_utc": "2026-12-26T18:49:25.182918+00:00",
+  "random_seed": 42,
+  "n_folds": 5,
+  "config": {
+    "n_estimators": 150,
+    "learning_rate": 0.08,
+    "max_depth": 3,
+    "subsample": 0.85
+  },
+  "per_fold_details": [
+    {
+      "fold": 0
+    },
+    {
+      "fold": 1
+    },
+    {
+      "fold": 2
+    },
+    {
+      "fold": 3
+    },
+    {
+      "fold": 4
+    }
+  ],
+  "summary_metrics": {
+    "accuracy": {
+      "mean": 0.956078248719143,
+      "std": 0.0205393411437153
+    },
+    "precision": {
+      "mean": 0.9623204751007954,
+      "std": 0.03325913489685335
+    },
+    "recall": {
+      "mean": 0.9200442967884829,
+      "std": 0.06319404010045862
+    },
+    "specificity": {
+      "mean": 0.9776212832550861,
+      "std": 0.021051276499779656
+    },
+    "f1": {
+      "mean": 0.9392137197483802,
+      "std": 0.02986601085686729
+    },
+    "roc_auc": {
+      "mean": 0.9921408294729618,
+      "std": 0.006494003203291916
+    },
+    "pr_auc": {
+      "mean": 0.9899886279390628,
+      "std": 0.0076643656328781815
+    },
+    "mcc": {
+      "mean": 0.9072178971109353,
+      "std": 0.04408218970595299
+    }
+  }
+}

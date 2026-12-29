@@ -1,0 +1,9 @@
+baseline,challenger,metric,wilcoxon_p,wilcoxon_sig,mcnemar_p,mcnemar_sig
+sara_v0_taguchi_ann,sara_v1_sn_taguchi_ann,accuracy,1.0,False,1.0,False
+sara_v0_taguchi_ann,sara_v1_sn_taguchi_ann,f1,1.0,False,1.0,False
+sara_v0_taguchi_ann,sara_v1_sn_taguchi_ann,roc_auc,1.0,False,1.0,False
+sara_v0_taguchi_ann,sara_v1_sn_taguchi_ann,mcc,1.0,False,1.0,False
+sara_v0_taguchi_ann,sara_v2_ann_grid_search,accuracy,0.375,False,0.1796875,False
+sara_v0_taguchi_ann,sara_v2_ann_grid_search,f1,0.375,False,0.1796875,False
+sara_v0_taguchi_ann,sara_v2_ann_grid_search,roc_auc,1.0,False,0.1796875,False
+sara_v0_taguchi_ann,sara_v2_ann_grid_search,mcc,0.375,False,0.1796875,False

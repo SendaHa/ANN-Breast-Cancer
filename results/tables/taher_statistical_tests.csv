@@ -1,0 +1,9 @@
+baseline,challenger,metric,wilcoxon_p,wilcoxon_sig,mcnemar_p,mcnemar_sig
+taher_v0_voting,taher_v1_stacking_lr,accuracy,1.0,False,1.0,False
+taher_v0_voting,taher_v1_stacking_lr,f1,1.0,False,1.0,False
+taher_v0_voting,taher_v1_stacking_lr,roc_auc,0.5,False,1.0,False
+taher_v0_voting,taher_v1_stacking_lr,mcc,1.0,False,1.0,False
+taher_v0_voting,taher_v2_stacking_ann,accuracy,0.5,False,0.453125,False
+taher_v0_voting,taher_v2_stacking_ann,f1,0.5,False,0.453125,False
+taher_v0_voting,taher_v2_stacking_ann,roc_auc,1.0,False,0.453125,False
+taher_v0_voting,taher_v2_stacking_ann,mcc,0.25,False,0.453125,False
