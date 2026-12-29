@@ -1,0 +1,71 @@
+{
+  "experiment_id": "maram_v2_class_weights_ann",
+  "member": "Maram Abedlaadhim",
+  "version": "V2",
+  "model_name": "ANN + Class Weights",
+  "timestamp_utc": "2026-12-29T15:23:49.923410+00:00",
+  "random_seed": 42,
+  "n_folds": 5,
+  "config": {
+    "hidden_layer_sizes": [
+      64,
+      32
+    ],
+    "activation": "relu",
+    "auto_pos_weight": true,
+    "learning_rate": 0.001,
+    "max_epochs": 150,
+    "batch_size": 32
+  },
+  "per_fold_details": [
+    {
+      "fold": 0
+    },
+    {
+      "fold": 1
+    },
+    {
+      "fold": 2
+    },
+    {
+      "fold": 3
+    },
+    {
+      "fold": 4
+    }
+  ],
+  "summary_metrics": {
+    "accuracy": {
+      "mean": 0.9736531594472908,
+      "std": 0.012378100897397062
+    },
+    "precision": {
+      "mean": 0.9722641044592265,
+      "std": 0.0253700651738076
+    },
+    "recall": {
+      "mean": 0.9575858250276855,
+      "std": 0.04191696983856699
+    },
+    "specificity": {
+      "mean": 0.9832550860719875,
+      "std": 0.015286779572179578
+    },
+    "f1": {
+      "mean": 0.9641210435512999,
+      "std": 0.017494698792442052
+    },
+    "roc_auc": {
+      "mean": 0.9947424101023021,
+      "std": 0.010097324479334672
+    },
+    "pr_auc": {
+      "mean": 0.9941328827940685,
+      "std": 0.010505009875476572
+    },
+    "mcc": {
+      "mean": 0.9442993570046841,
+      "std": 0.026874602962043418
+    }
+  }
+}

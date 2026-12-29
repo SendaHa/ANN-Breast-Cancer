@@ -1,0 +1,4 @@
+model,accuracy,recall,f1,roc_auc,missed_cancers,false_alarms,p_f1_vs_reference
+Ordinary loss (cost 1),0.9754,0.9529,0.9662,0.9944,10,4,
+Fixed cost 3 (V0),0.9737,0.9576,0.9643,0.994,9,6,0.875
+Cost chosen in inner folds,0.9737,0.9576,0.9643,0.9947,9,6,0.875
